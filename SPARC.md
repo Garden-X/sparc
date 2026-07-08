@@ -1,7 +1,7 @@
 # Specification Protocol for Agent Runtime Contracts (SPARC) Specification
 
-> Version: 01.03
-> Updated: 2026-06-17 23:51:46 UTC+00:00
+> Version: 01.04
+> Updated: 2026-07-08 09:38:38 UTC+00:00
 > Status: minimal specification package
 > Purpose: file contracts for stable project context
 
@@ -238,6 +238,8 @@ Standalone generated docs shape:
       MAP.md
     logic/
       LOGIC.md
+    schema/
+      SCHEMA.ts
     changes/
       LOG.md
       daily/
@@ -601,6 +603,28 @@ known gaps, write `None.`
 must follow `templates/app-schema.tpl.md`, export `SparcSchemaContract`, and
 export a side-effect-free `schema` object using
 `as const satisfies SparcSchemaContract`.
+
+## Runtime Mode
+
+`PLATFORM-LOGIC.md` may declare the project runtime mode inside `## CURRENT`:
+
+```txt
+runtime_mode: production
+runtime_mode: debug
+```
+
+Allowed values are `production` and `debug`.
+
+`production` is the default. If the runtime mode is missing, unclear, or
+invalid, agents must assume `production`.
+
+`debug` permits execution layers such as PACT to write their own debug-only
+diagnostics inside their own territory, when their own rules declare the
+diagnostic artifact.
+
+SPARC only declares the mode. SPARC does not define, own, or store execution
+diagnostics. Debug-only diagnostics must not be written into the mapped
+documentation root.
 
 ## Write Rules
 

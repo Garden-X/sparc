@@ -1,6 +1,7 @@
 # Specification Protocol for Agent Runtime Contracts (SPARC)
 
-updated: 2026-06-17 23:39:24 UTC+00:00
+updated: 2026-07-08 09:38:38 UTC+00:00
+
 Specification Protocol for Agent Runtime Contracts (SPARC) is a minimal
 file-contract specification for keeping project context stable, explicit, and
 readable for humans and AI agents.
@@ -14,7 +15,7 @@ belong to PACT or another execution layer.
 
 ## Status
 
-Version: `01.03`
+Version: `01.04`
 
 Status: minimal specification package.
 
@@ -46,7 +47,8 @@ points, and any split map files.
 
 Specification Protocol for Agent Runtime Contracts (SPARC) gives a project:
 
-- a stable place for platform rules;
+- a stable place for platform rules, including the project runtime mode
+  (`production` or `debug`);
 - a stable place for app structure and relevant project file inventory;
 - a stable place for app behavior;
 - a stable place for app data shape and schema contracts;
@@ -129,8 +131,7 @@ PACT is developed separately from the SPARC core package.
 Use [SPARC.md](SPARC.md) first for specification questions and [INSTALL.md](INSTALL.md)
 for project attachment questions.
 
-After this project is published on GitHub, use repository issues for questions,
-bugs, and proposed changes.
+Use repository issues for questions, bugs, and proposed changes.
 
 ## Maintainer
 

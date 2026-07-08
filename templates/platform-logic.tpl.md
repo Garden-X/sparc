@@ -3,8 +3,8 @@
 name: platform-logic.tpl.md
 type: template
 for: PLATFORM-LOGIC.md
-updated: 2026-06-17 03:55:16 UTC+00:00
-version: 1.1
+updated: 2026-07-08 09:38:38 UTC+00:00
+version: 1.2
 
 ## USE
 
@@ -42,7 +42,8 @@ It may contain:
 - shared data rules;
 - API rules;
 - persistence rules;
-- cross-application constraints.
+- cross-application constraints;
+- the project runtime mode declaration (`runtime_mode`).
 
 ### Must Not Contain
 
@@ -59,6 +60,25 @@ It must not contain:
 Platform rules override app-level `LOGIC.md` when there is a conflict.
 
 Conflicts or unknown precedence must be listed in `GAPS`.
+
+### Runtime Mode
+
+`PLATFORM-LOGIC.md` may declare the project runtime mode inside `## CURRENT`:
+
+```txt
+runtime_mode: production
+runtime_mode: debug
+```
+
+Allowed values are `production` and `debug`.
+
+`production` is the default. If the runtime mode is missing, unclear, or
+invalid, agents must assume `production`.
+
+`debug` only permits execution layers to write their own debug-only
+diagnostics inside their own territory, when their own rules declare the
+diagnostic artifact. It does not permit diagnostics inside the mapped
+documentation root.
 
 ## EXAMPLE
 
@@ -82,6 +102,10 @@ Global platform behavior and invariants.
 - Authentication is centralized.
 - Application APIs must not trust client-provided user identifiers.
 - Billing events must be recorded before user-visible entitlement changes.
+
+### Runtime Mode
+
+runtime_mode: production
 
 ### Overrides
 

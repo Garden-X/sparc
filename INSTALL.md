@@ -2,7 +2,7 @@
 
 > For: Specification Protocol for Agent Runtime Contracts (SPARC) 01.03
 > Purpose: attach Specification Protocol for Agent Runtime Contracts (SPARC) to a project
-> Updated: 2026-06-17 23:39:24 UTC+00:00
+> Updated: 2026-07-08 09:11:26 UTC+00:00
 
 ## PURPOSE
 
@@ -182,6 +182,8 @@ Required standalone shape under a `/docs/` root:
       MAP.md
     logic/
       LOGIC.md
+    schema/
+      SCHEMA.ts
     changes/
       LOG.md
       daily/
@@ -195,6 +197,7 @@ Required standalone installed files:
 /docs/PLATFORM-LOGIC.md
 /docs/<app-name-en>/map/MAP.md
 /docs/<app-name-en>/logic/LOGIC.md
+/docs/<app-name-en>/schema/SCHEMA.ts
 /docs/<app-name-en>/changes/LOG.md
 /docs/<app-name-en>/design/DESIGN.md
 ```
@@ -203,6 +206,7 @@ Required standalone installed folders:
 
 ```txt
 /docs/<app-name-en>/changes/daily/
+/docs/<app-name-en>/schema/
 ```
 
 Daily log files are created only when request-level work is recorded.

@@ -1,7 +1,7 @@
 # Specification Protocol for Agent Runtime Contracts (SPARC) Specification
 
-> Version: 01.04
-> Updated: 2026-07-08 09:38:38 UTC+00:00
+> Version: 01.05
+> Updated: 2026-07-11 10:13:59 UTC+00:00
 > Status: minimal specification package
 > Purpose: file contracts for stable project context
 
@@ -127,6 +127,12 @@ Projects are implementation-specific.
 Projects define actual business logic, application behavior, runtime code,
 domain data, and user-facing meaning.
 
+Application runtime data stays in application territory. When an app generates
+data at runtime, such as per-session folders, exports, or datasets, SPARC
+contracts only its shape in `SCHEMA.ts` and its lifecycle rules in `LOGIC.md`.
+The generated files themselves are not project truth, PACT state, cache, or
+raw evidence, and do not live under the SPARC documentation root.
+
 ```txt
 SPARC standardizes context.
 PACT standardizes execution.
@@ -221,11 +227,16 @@ In the Agent OS layout, the documentation root is `/ai/docs/`:
         YYYY-MM-DD.log.md
     design/
       DESIGN.md
+
+  others/
 ```
 
+The optional `others/` area holds companion documentation. See
+[Companion Documentation](#companion-documentation).
+
 Standalone installations may use another mapped documentation root, such as
-`/docs/`, as long as that root contains only SPARC-described app
-documentation.
+`/docs/`, as long as that root contains only SPARC live contracts and
+companion documentation listed in `MAP.md`.
 
 Standalone generated docs shape:
 
@@ -246,6 +257,8 @@ Standalone generated docs shape:
         YYYY-MM-DD.log.md
     design/
       DESIGN.md
+
+  others/
 ```
 
 `<app-name-en>` must be an English application name or stable English slug.
@@ -365,7 +378,7 @@ or an applicable design skill is available.
 
 ## Non-Core Companion Files
 
-SPARC 01.03 does not require task, agent, draft, runtime-state, contract-code,
+SPARC does not require task, agent, draft, runtime-state, contract-code,
 or implementation-plan files.
 
 Examples of non-core files:
@@ -391,6 +404,37 @@ not a SPARC live contract.
 
 External companion files such as `AGENTS.md` and `AGENTS-INSTALL.md` are not
 SPARC cascade children.
+
+## Companion Documentation
+
+Real projects produce durable reference material that is not behavior,
+structure, schema, design, platform rules, or change history: runtime and
+deployment manuals, audit reports, training-pipeline notes, spec reports, and
+similar documents.
+
+This material may live in an optional `others/` area inside the documentation
+root:
+
+```txt
+<docs-root>/others/
+```
+
+Companion documentation rules:
+
+- Companion docs are reference material, not live contracts. They never
+  override `PLATFORM-LOGIC.md`, `MAP.md`, `LOGIC.md`, `SCHEMA.ts`, `LOG.md`,
+  daily logs, or `DESIGN.md`.
+- Each companion doc should identify itself as a companion doc so it is not
+  mistaken for a live contract.
+- `MAP.md` must list the `others/` area so companion docs stay discoverable.
+  Individual companion files may be listed when the list is compact.
+- Companion docs must not contain PACT state, cache, raw evidence, or agent
+  workflow rules. Those belong to their own layers.
+- If a companion doc records project truth, that truth must also be written
+  into the responsible live contract. The live contract remains canonical.
+
+The `others/` area is optional. A project with no companion docs does not need
+it.
 
 ## File Layers
 
@@ -793,7 +837,7 @@ SPARC may say which contract file contains the truth.
 SPARC must not say which agent should execute which task or how execution is
 coordinated.
 
-SPARC 01.03 also does not define `TASKS.md`, `TODO.md`, `STATE.md`,
+SPARC also does not define `TASKS.md`, `TODO.md`, `STATE.md`,
 `APP-LOGIC-DRAFT.md`, `AGENTS.md`, `AGENTS-INSTALL.md`, `APP-CONTRACT.ts`, or
 `IMPLEMENTATION-PLAN.md`. Those may exist in PACT or in project-specific
 systems, but they are not SPARC core contracts.

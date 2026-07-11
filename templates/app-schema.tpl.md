@@ -3,8 +3,8 @@
 name: app-schema.tpl.md
 type: template
 for: SCHEMA.ts
-updated: 2026-06-17 23:39:24 UTC+00:00
-version: 2.0
+updated: 2026-07-11 10:13:59 UTC+00:00
+version: 2.1
 
 ## USE
 
@@ -83,6 +83,18 @@ If a platform rule overrides app data shape, reference
 
 Runtime schema files implement or mirror the data contract. They do not replace
 the SPARC `SCHEMA.ts` contract.
+
+### Mirror Drift
+
+`SCHEMA.ts` is the canonical data shape. Runtime mirrors such as ORM models,
+validation schemas, JSON schema files, DTOs, and typed client schemas follow
+the contract.
+
+The contract changes first; mirrors follow in the same project-truth update
+cycle. When a mirror is found to disagree with `SCHEMA.ts`, the mismatch is a
+gap in the mirror, not a change to the contract. Record it in `gaps` until the
+mirror is fixed, unless the owner accepts the mirror as the new intended shape
+and updates `SCHEMA.ts` on purpose.
 
 ## EXAMPLE
 

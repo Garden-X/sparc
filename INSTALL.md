@@ -1,8 +1,8 @@
 # INSTALL
 
-> For: Specification Protocol for Agent Runtime Contracts (SPARC) 01.03
+> For: Specification Protocol for Agent Runtime Contracts (SPARC) 01.05
 > Purpose: attach Specification Protocol for Agent Runtime Contracts (SPARC) to a project
-> Updated: 2026-07-08 09:11:26 UTC+00:00
+> Updated: 2026-07-11 10:13:59 UTC+00:00
 
 ## PURPOSE
 
@@ -47,7 +47,7 @@ An external installer, for example `PACT-INSTALL.md`, may:
 
 1. reference the SPARC repository;
 2. place the SPARC package under `/ai/sparc/`, or use a versioned mapped path
-   such as `/ai/sparc_01.03/`;
+   such as `/ai/sparc_01.05/`;
 3. run the SPARC installation procedure defined by this `INSTALL.md`;
 4. continue with its own non-SPARC installation steps.
 
@@ -96,7 +96,7 @@ package files, but do not rewrite them for the target project.
 Identify before installation:
 
 - project root;
-- SPARC package path, for example `/ai/sparc/` or `/ai/sparc_01.03/`;
+- SPARC package path, for example `/ai/sparc/` or `/ai/sparc_01.05/`;
 - documentation root, normally `/ai/docs/` in an Agent OS layout;
 - application English name or stable English slug;
 - existing project structure;
@@ -168,8 +168,9 @@ Required installed folders:
 ```
 
 Standalone SPARC installations may use another mapped documentation root, such
-as `/docs/`, but the chosen root must contain only SPARC-described app
-documentation.
+as `/docs/`, but the chosen root must contain only SPARC live contracts and
+companion documentation listed in `MAP.md`. Companion docs, when present, live
+in an optional `others/` area under the docs root.
 
 Required standalone shape under a `/docs/` root:
 

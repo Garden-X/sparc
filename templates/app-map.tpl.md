@@ -3,8 +3,8 @@
 name: app-map.tpl.md
 type: template
 for: MAP.md
-updated: 2026-06-17 23:39:24 UTC+00:00
-version: 1.1
+updated: 2026-07-11 10:13:59 UTC+00:00
+version: 1.2
 
 ## USE
 
@@ -181,6 +181,24 @@ changes/daily/2026-05-27.log.md
 
 Daily logs grow over time. `MAP.md` must reference them by pattern.
 
+### Companion Docs Rule
+
+If the project keeps companion documentation in the optional `others/` area of
+the docs root, `MAP.md` must list that area so companion docs stay
+discoverable.
+
+List the area by pattern:
+
+```txt
+others/*
+```
+
+Individual companion files may be listed directly when the list is compact.
+
+Companion docs are reference material, not live contracts. `MAP.md` lists them
+for discovery only and must not treat them as authoritative behavior,
+structure, schema, design, platform, or history.
+
 ## EXAMPLE
 
 ```md
@@ -258,6 +276,11 @@ This section lists relevant project files.
 - `/ai/docs/example-app/changes/LOG.md`
 - `/ai/docs/example-app/changes/daily/*.log.md`
 - `/ai/docs/example-app/design/DESIGN.md`
+
+#### Companion Documentation
+
+- `/ai/docs/others/*` - companion docs; reference material, never live
+  contracts.
 
 ### Responsibility Zones
 

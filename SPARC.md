@@ -1,7 +1,7 @@
 # Specification Protocol for Agent Runtime Contracts (SPARC) Specification
 
-> Version: 01.05
-> Updated: 2026-07-11 10:13:59 UTC+00:00
+> Version: 01.06
+> Updated: 2026-07-12 18:15:00 UTC+00:00
 > Status: minimal specification package
 > Purpose: file contracts for stable project context
 
@@ -636,6 +636,13 @@ updated: YYYY-MM-DD HH:mm:ss UTC+00:00
 Use only `UTC+00:00` for update stamps. Do not write local timezone names,
 IANA timezone names, city names, or other location-bearing timezone labels.
 
+Stamps must come from a verified UTC source. Local clocks drift across
+machines; before writing stamps or date-bearing filenames, verify the local
+clock against a trusted network time source at least once per session. When
+verification is impossible, the affected entry must say so instead of
+silently trusting the clock. Execution layers may define the concrete
+procedure (in PACT it is the `Time-Normalization.md` skill).
+
 `PURPOSE` states what the document is responsible for.
 
 `CURRENT` contains the current canonical content.
@@ -728,7 +735,9 @@ Daily log entries must use the standard request-level format:
 `Actor` identifies who wrote the log entry. It may be an agent, human, script,
 or tool. It does not assign work or define coordination.
 
-`Time` must use `HH:mm:ss`.
+`Time` must use `HH:mm:ss`, taken from a verified clock (see the verified
+UTC source rule in Live Contract Format). If the clock could not be
+verified, append `(clock unverified)` to the entry's `Verified:` field.
 
 The date is provided by the daily filename: `YYYY-MM-DD.log.md`.
 

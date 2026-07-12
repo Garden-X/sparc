@@ -3,8 +3,8 @@
 name: app-log.tpl.md
 type: template
 for: LOG.md and daily/YYYY-MM-DD.log.md
-updated: 2026-06-17 03:55:16 UTC+00:00
-version: 1.1
+updated: 2026-07-12 18:15:00 UTC+00:00
+version: 1.2
 
 ## USE
 
@@ -92,7 +92,9 @@ Daily log entries must use this format:
 `Actor` identifies who wrote the log entry. It may be an agent, human, script,
 or tool. It does not assign work or define coordination.
 
-`Time` must use `HH:mm:ss`.
+`Time` must use `HH:mm:ss`, taken from a verified clock. If the clock could
+not be verified, append `(clock unverified)` to the entry's `Verified:`
+field.
 
 The date value is mandatory in the daily filename:
 

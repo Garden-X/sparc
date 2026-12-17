@@ -885,7 +885,8 @@ A `skip` is never reported as a `pass`.
 | SPARC-C05 | Every `runtimeArtifacts[].path` in `SCHEMA.ts` exists in the repository. | fail |
 | SPARC-C06 | Every repository path written in backticks in `MAP.md` or a split map file exists. Paths resolve from the repository root, from the docs root, or through an alias the map declares on one line in the form `` `alias/…` = `full/path/` ``. Globs (`*`) must match at least one file. Text that is not a path, such as a command or a URL, is not a path. | fail |
 | SPARC-C07 | The maps of one repository together cover its relevant file inventory: every tracked file is named by a map, or lies under a folder or glob a map names. Generated output, dependencies, caches, `.git/`, the SPARC and PACT packages and the docs root itself are excluded. | warn |
-| SPARC-C08 | `LOG.md` `## CURRENT` holds only `### YYYY-MM-DD` headings and bullet lines. Daily logs are named `YYYY-MM-DD.log.md`, and every `### Request:` entry has non-empty `Actor`, `Time` in `HH:mm:ss` and `Changed`. | fail |
+| SPARC-C08 | `LOG.md` `## CURRENT` holds only `### YYYY-MM-DD` headings and bullet lines, and every daily `### Request:` entry has non-empty `Actor`, `Time` in `HH:mm:ss` and `Changed`. | fail |
+| SPARC-C11 | Daily log files are named `YYYY-MM-DD.log.md`. | warn |
 | SPARC-C09 | A live contract over 1000 lines is split into an index and numbered chunks, or records why not in `GAPS`. | warn |
 | SPARC-C10 | Project documentation lives in the SPARC docs root. A Markdown file outside the docs root and outside `/ai/` is reported unless it is a repository entry file (`README.md`, `AGENTS.md`, `CLAUDE.md`, `LICENSE*`, `NOTICE*`, `CHANGELOG.md`, `THIRD-PARTY-NOTICES.md`, `CONTRIBUTING.md`, `SECURITY.md`) or a folder `README.md` that a map names. | warn |
 

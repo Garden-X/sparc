@@ -1,7 +1,7 @@
 # Specification Protocol for Agent Runtime Contracts (SPARC) Specification
 
 > Version: 01.07
-> Updated: 2026-12-17 01:55:00 UTC+00:00
+> Updated: 2026-12-17 01:15:09 UTC+00:00
 > Status: minimal specification package
 > Purpose: file contracts for stable project context
 

@@ -1,7 +1,7 @@
 # Specification Protocol for Agent Runtime Contracts (SPARC) Specification
 
 > Version: 01.07
-> Updated: 2026-12-17 01:05:00 UTC+00:00
+> Updated: 2026-12-17 01:55:00 UTC+00:00
 > Status: minimal specification package
 > Purpose: file contracts for stable project context
 
@@ -883,7 +883,7 @@ A `skip` is never reported as a `pass`.
 | SPARC-C03 | `SCHEMA.ts` has no `import` or `require`, exports `SparcSchemaContract` and a `schema` object that uses `as const satisfies SparcSchemaContract`, and `schema` has `meta.updated`, `meta.version`, `purpose`, `entities` and a `gaps` array. | fail |
 | SPARC-C04 | Every field `references.entity` without `references.app` names an entity of the same `SCHEMA.ts`; when `references.field` is given, that entity has that field. | fail |
 | SPARC-C05 | Every `runtimeArtifacts[].path` in `SCHEMA.ts` exists in the repository. | fail |
-| SPARC-C06 | Every repository path written in backticks in `MAP.md` or a split map file exists. Paths resolve from the repository root, from the docs root, or through an alias the map declares on one line in the form `` `alias/…` = `full/path/` ``. Globs (`*`) must match at least one file. Text that is not a path, such as a command or a URL, is not a path. | fail |
+| SPARC-C06 | Every repository path written in backticks in `MAP.md` or a split map file exists. Paths resolve from the repository root, from the docs root, or through an alias the map declares on one line in the form `` `alias/…` = `full/path/` ``. Globs (`*`) must match at least one file. Paths starting with `./` or `../` resolve from the map file. A relative path that is not found from those bases may match the end of a tracked path (a file named under a parent given elsewhere in the map). Text that is not a path, such as a command, a URL, a host name or a web route, is not a path. Not checked: the `GAPS` section, sections whose heading marks them as planned, target, excluded, superseded or legacy, lines that say the path is planned or does not exist yet, paths the repository ignores (`.gitignore`), and bare `*.json` file names, which usually name run outputs. | fail |
 | SPARC-C07 | The maps of one repository together cover its relevant file inventory: every tracked file is named by a map, or lies under a folder or glob a map names. Generated output, dependencies, caches, `.git/`, the SPARC and PACT packages and the docs root itself are excluded. | warn |
 | SPARC-C08 | `LOG.md` `## CURRENT` holds only `### YYYY-MM-DD` headings and bullet lines, and every daily `### Request:` entry has non-empty `Actor`, `Time` in `HH:mm:ss` and `Changed`. | fail |
 | SPARC-C11 | Daily log files are named `YYYY-MM-DD.log.md`. | warn |

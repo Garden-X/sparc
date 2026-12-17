@@ -15,7 +15,7 @@ belong to PACT or another execution layer.
 
 ## Status
 
-Version: `01.05`
+Version: `01.07`
 
 Status: minimal specification package.
 

@@ -3,8 +3,8 @@
 name: app-schema.tpl.md
 type: template
 for: SCHEMA.ts
-updated: 2026-07-11 10:13:59 UTC+00:00
-version: 2.1
+updated: 2026-12-17 01:05:00 UTC+00:00
+version: 2.2
 
 ## USE
 
@@ -84,6 +84,16 @@ If a platform rule overrides app data shape, reference
 Runtime schema files implement or mirror the data contract. They do not replace
 the SPARC `SCHEMA.ts` contract.
 
+### References
+
+`references.entity` without `app` names an entity of the same `SCHEMA.ts`
+(SPARC-C04). A reference to data owned by another application adds `app` with
+that application's `<app-name-en>`, for example
+`references: { app: "cast", entity: "characters", field: "id" }`. A runner
+resolves it against that app's `SCHEMA.ts` in the checked workspace
+(SPARC-X03). Free-text `crossApplicationReferences` remain allowed for context,
+but only structured references are checked.
+
 ### Mirror Drift
 
 `SCHEMA.ts` is the canonical data shape. Runtime mirrors such as ORM models,
@@ -119,6 +129,7 @@ export type SparcSchemaField = {
   description?: string;
   enumValues?: readonly string[];
   references?: {
+    app?: string;
     entity: string;
     field?: string;
   };

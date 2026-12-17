@@ -1,7 +1,7 @@
 # Specification Protocol for Agent Runtime Contracts (SPARC) Specification
 
-> Version: 01.06
-> Updated: 2026-07-12 18:15:00 UTC+00:00
+> Version: 01.07
+> Updated: 2026-12-17 01:05:00 UTC+00:00
 > Status: minimal specification package
 > Purpose: file contracts for stable project context
 
@@ -850,6 +850,75 @@ SPARC also does not define `TASKS.md`, `TODO.md`, `STATE.md`,
 `APP-LOGIC-DRAFT.md`, `AGENTS.md`, `AGENTS-INSTALL.md`, `APP-CONTRACT.ts`, or
 `IMPLEMENTATION-PLAN.md`. Those may exist in PACT or in project-specific
 systems, but they are not SPARC core contracts.
+
+## Conformance
+
+SPARC contracts are measured, not only read. A project conforms to SPARC when
+its live contracts, its repository content and its sibling repositories pass
+the rules below. Each rule has a stable identifier so a report, a review or an
+owner decision can cite it.
+
+SPARC defines what conformance means. SPARC does not run the check: running it,
+storing results, accepting known failures and gating work on it are execution
+concerns owned by PACT (see PACT `Conformance Check`) or another execution
+system. Any runner that implements these rules must reach the same verdicts.
+
+Verdicts:
+
+```txt
+pass  = the rule holds
+fail  = the contract or the code breaks the rule
+warn  = the rule holds only partially, or a strict reading would fail
+skip  = the rule cannot be evaluated here (state why)
+```
+
+A `skip` is never reported as a `pass`.
+
+### Single-Repository Rules
+
+| ID | Rule | Verdict when broken |
+|---|---|---|
+| SPARC-C01 | Every required live contract exists: `PLATFORM-LOGIC.md` at the docs root and, for each app folder, `map/MAP.md`, `logic/LOGIC.md`, `schema/SCHEMA.ts`, `changes/LOG.md`, `changes/daily/`, `design/DESIGN.md`. A folder in the docs root counts as an app folder when it holds at least one of `map/`, `logic/`, `schema/`, `changes/` or `design/`. `others/` and folders without those are not apps. | fail |
+| SPARC-C02 | Every Markdown live contract has `## META` with an `updated: YYYY-MM-DD HH:mm:ss UTC+00:00` stamp, and `## PURPOSE`, `## CURRENT` and `## GAPS`. `DESIGN.md` is the structured exception: it needs `updated` and a theme in `META`. Split chunks (`LOGIC-01.md`) follow their entry file. | fail |
+| SPARC-C03 | `SCHEMA.ts` has no `import` or `require`, exports `SparcSchemaContract` and a `schema` object that uses `as const satisfies SparcSchemaContract`, and `schema` has `meta.updated`, `meta.version`, `purpose`, `entities` and a `gaps` array. | fail |
+| SPARC-C04 | Every field `references.entity` without `references.app` names an entity of the same `SCHEMA.ts`; when `references.field` is given, that entity has that field. | fail |
+| SPARC-C05 | Every `runtimeArtifacts[].path` in `SCHEMA.ts` exists in the repository. | fail |
+| SPARC-C06 | Every repository path written in backticks in `MAP.md` or a split map file exists. Paths resolve from the repository root, from the docs root, or through an alias the map declares on one line in the form `` `alias/…` = `full/path/` ``. Globs (`*`) must match at least one file. Text that is not a path, such as a command or a URL, is not a path. | fail |
+| SPARC-C07 | The maps of one repository together cover its relevant file inventory: every tracked file is named by a map, or lies under a folder or glob a map names. Generated output, dependencies, caches, `.git/`, the SPARC and PACT packages and the docs root itself are excluded. | warn |
+| SPARC-C08 | `LOG.md` `## CURRENT` holds only `### YYYY-MM-DD` headings and bullet lines. Daily logs are named `YYYY-MM-DD.log.md`, and every `### Request:` entry has non-empty `Actor`, `Time` in `HH:mm:ss` and `Changed`. | fail |
+| SPARC-C09 | A live contract over 1000 lines is split into an index and numbered chunks, or records why not in `GAPS`. | warn |
+| SPARC-C10 | Project documentation lives in the SPARC docs root. A Markdown file outside the docs root and outside `/ai/` is reported unless it is a repository entry file (`README.md`, `AGENTS.md`, `CLAUDE.md`, `LICENSE*`, `NOTICE*`, `CHANGELOG.md`, `THIRD-PARTY-NOTICES.md`, `CONTRIBUTING.md`, `SECURITY.md`) or a folder `README.md` that a map names. | warn |
+
+### Cross-Repository Rules
+
+A platform can span several repositories. The repositories checked together
+form a workspace. The runner receives the workspace explicitly; SPARC does not
+infer it from folder shape.
+
+| ID | Rule | Verdict when broken |
+|---|---|---|
+| SPARC-X01 | A `PLATFORM-LOGIC.md` that is a binding file declares in `META` `kind: binding file`, `upstream: <owner>/<repo>/<path>` and `upstream_version`. When the upstream repository is in the workspace, `upstream_version` equals the upstream file's `version`. | warn when behind, fail when ahead or missing |
+| SPARC-X02 | One app slug has one canonical documentation set. When the same `<app-name-en>` folder exists in two workspace repositories, every copy except one declares in its `MAP.md` `META` either `kind: binding file` or `upstream: <owner>/<repo>`. | fail |
+| SPARC-X03 | A field `references` with `app: <app-name-en>` names an app documented somewhere in the workspace, an entity of that app's `SCHEMA.ts` and, when given, a field of that entity. | fail; skip when the app is outside the workspace |
+| SPARC-X04 | The SPARC package installed in each workspace repository has the same `Version` as the reference SPARC package the runner was given. | warn |
+
+### Project Rules
+
+A project can add its own machine-checkable rules. The rule text is project
+truth and lives in the responsible live contract, normally
+`PLATFORM-LOGIC.md`, under a heading that lists each rule with an identifier
+of the form `<PROJECT>-R<NN>`. The code that evaluates a project rule is
+execution territory and lives with the runner. A project rule never weakens a
+SPARC rule.
+
+### Results
+
+A conformance report names, for every rule, the verdict and each finding with
+its file and, when known, its line. It states the workspace, the reference
+package versions and which rules were skipped and why.
+
+Conformance results are evidence, not project truth. They are not written into
+the docs root.
 
 ## Versioning
 

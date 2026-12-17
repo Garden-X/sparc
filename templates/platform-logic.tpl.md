@@ -3,8 +3,8 @@
 name: platform-logic.tpl.md
 type: template
 for: PLATFORM-LOGIC.md
-updated: 2026-07-08 09:38:38 UTC+00:00
-version: 1.2
+updated: 2026-12-17 01:05:00 UTC+00:00
+version: 1.3
 
 ## USE
 
@@ -60,6 +60,29 @@ It must not contain:
 Platform rules override app-level `LOGIC.md` when there is a conflict.
 
 Conflicts or unknown precedence must be listed in `GAPS`.
+
+### Binding File
+
+A repository that belongs to a platform owned elsewhere may hold a binding
+`PLATFORM-LOGIC.md` instead of a second copy of the platform rules. Its `META`
+declares:
+
+```txt
+kind: binding file
+upstream: <owner>/<repo>/<path to the canonical PLATFORM-LOGIC.md>
+upstream_version: <version of that file this binding was last aligned to>
+```
+
+The binding keeps only the local additions and the rules it narrows. The
+upstream file stays canonical. When the upstream version moves, the binding is
+re-aligned and `upstream_version` updated (SPARC-X01).
+
+### Project Rules
+
+A platform may list machine-checkable project rules under a heading named
+`Checked Rules`, each with an identifier `<PROJECT>-R<NN>`, one sentence of
+rule text and the section that owns the rule. The check itself is execution
+territory (SPARC Conformance, Project Rules).
 
 ### Runtime Mode
 
